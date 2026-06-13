@@ -61,16 +61,31 @@ SPRINT:	pop hl			; Retrieve address of next character
 	;; 		       		data). Entry point from BASIC.
 PBOARD: call SPRINT
 	
+INIT_BRD:
+	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
+	db  _1, _SP, _WP, _SP, _WP, _SP, _WP, _SP, _WP,  _1, _CR
+	db  _2, _WP, _SP, _WP, _SP, _WP, _SP, _WP, _SP,  _2, _CR
+	db  _3, _SP, _WP, _SP, _WP, _SP, _WP, _SP, _WP,  _3, _CR
+	db  _4, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _4, _CR
+	db  _5, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _5, _CR
+	db  _6, _BP, _SP, _BP, _SP, _BP, _SP, _BP, _SP,  _6, _CR
+	db  _7, _SP, _BP, _SP, _BP, _SP, _BP, _SP, _BP,  _7, _CR
+	db  _8, _BP, _SP, _BP, _SP, _BP, _SP, _BP, _SP,  _8, _CR
+	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
+	db _CR, _CR, _CR
+	db _SP, _SP, _SP, _SP, _SP, _SP, _SP, _SP
+	db _SP, _SP, _SP, _SP, _SP, _SP
+	db 0xFF
 ;; INIT_BRD:
 ;; 	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
-;; 	db  _1, _SP, _WP, _SP, _WP, _SP, _WP, _SP, _WP,  _1, _CR
-;; 	db  _2, _WP, _SP, _WP, _SP, _WP, _SP, _WP, _SP,  _2, _CR
-;; 	db  _3, _SP, _WP, _SP, _WP, _SP, _WP, _SP, _WP,  _3, _CR
+;; 	db  _1, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _1, _CR
+;; 	db  _2, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _2, _CR
+;; 	db  _3, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _3, _CR
 ;; 	db  _4, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _4, _CR
-;; 	db  _5, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _5, _CR
-;; 	db  _6, _BP, _SP, _BP, _SP, _BP, _SP, _BP, _SP,  _6, _CR
-;; 	db  _7, _SP, _BP, _SP, _BP, _SP, _BP, _SP, _BP,  _7, _CR
-;; 	db  _8, _BP, _SP, _BP, _SP, _BP, _SP, _BP, _SP,  _8, _CR
+;; 	db  _5, _SP, _SB, _SP, _BP, _SP, _SB, _SP, _SB,  _5, _CR
+;; 	db  _6, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _6, _CR
+;; 	db  _7, _SP, _SB, _SP, _WP, _SP, _SB, _SP, _SB,  _7, _CR
+;; 	db  _8, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _8, _CR
 ;; 	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
 ;; 	db _CR, _CR, _CR
 ;; 	db _SP, _SP, _SP, _SP, _SP, _SP, _SP, _SP
@@ -78,11 +93,11 @@ PBOARD: call SPRINT
 ;; 	db 0xFF
 ;; INIT_BRD:
 ;; 	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
-;; 	db  _1, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _WP,  _1, _CR
-;; 	db  _2, _SB, _SP, _WP, _SP, _SB, _SP, _SB, _SP,  _2, _CR
-;; 	db  _3, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _3, _CR
-;; 	db  _4, _SB, _SP, _WP, _SP, _SB, _SP, _SB, _SP,  _4, _CR
-;; 	db  _5, _SP, _SB, _SP, _BP, _SP, _SB, _SP, _SB,  _5, _CR
+;; 	db  _1, _SP, _BK, _SP, _SB, _SP, _SB, _SP, _SB,  _1, _CR
+;; 	db  _2, _SB, _SP, _WK, _SP, _SB, _SP, _WP, _SP,  _2, _CR
+;; 	db  _3, _SP, _BP, _SP, _SB, _SP, _WK, _SP, _SB,  _3, _CR
+;; 	db  _4, _SB, _SP, _SB, _SP, _BP, _SP, _SB, _SP,  _4, _CR
+;; 	db  _5, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _5, _CR
 ;; 	db  _6, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _6, _CR
 ;; 	db  _7, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _7, _CR
 ;; 	db  _8, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _8, _CR
@@ -91,21 +106,6 @@ PBOARD: call SPRINT
 ;; 	db _SP, _SP, _SP, _SP, _SP, _SP, _SP, _SP
 ;; 	db _SP, _SP, _SP, _SP, _SP, _SP
 ;; 	db 0xFF
-INIT_BRD:
-	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
-	db  _1, _SP, _BK, _SP, _SB, _SP, _SB, _SP, _SB,  _1, _CR
-	db  _2, _SB, _SP, _WK, _SP, _SB, _SP, _WP, _SP,  _2, _CR
-	db  _3, _SP, _BP, _SP, _SB, _SP, _WK, _SP, _SB,  _3, _CR
-	db  _4, _SB, _SP, _SB, _SP, _BP, _SP, _SB, _SP,  _4, _CR
-	db  _5, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _5, _CR
-	db  _6, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _6, _CR
-	db  _7, _SP, _SB, _SP, _SB, _SP, _SB, _SP, _SB,  _7, _CR
-	db  _8, _SB, _SP, _SB, _SP, _SB, _SP, _SB, _SP,  _8, _CR
-	db _SP,  _1,  _2,  _3,  _4,  _5,  _6,  _7,  _8, _CR
-	db _CR, _CR, _CR
-	db _SP, _SP, _SP, _SP, _SP, _SP, _SP, _SP
-	db _SP, _SP, _SP, _SP, _SP, _SP
-	db 0xFF
 
 	ret
 	
@@ -174,7 +174,8 @@ POSSIBLY:
 	nop
 	nop
 
-	;; At this point, we know there are no computer pieces left
+	;; At this point, we know there are none of the designated
+	;; pieces left
 INVERT:	ld hl,(D_FILE)
 	ld b, 0x6C
 COVER:	inc hl
@@ -260,23 +261,31 @@ MOVE:	ld hl,(VARS)
 	cpl
 NOTZERO:
 	ld e,a
-	;; inc hl
-	;; inc hl
-	ld a,(hl)
+	;; inc hl		; In previous version of code, this advanced
+	;; inc hl 		; pointer past the length field
+	ld a,(hl)		; Retrieve first character of move
+
+	;; Multiple by 11 (as board is 11 cells wide) and add second
+	;; character
 	ld b,a
 	add a,a
 	ld c,a
 	add a,a
 	add a,a
+
 	inc hl
 	push hl
 	add a,b
 	add a,c
 	add a,(hl)
-	rra
 
-	jr c, NOERROR1
+	rra			; Divide by two as can only be a black
+				; square
 
+	jr c, NOERROR1		; Carry set confirms is a black square,
+				; so skip forward
+
+	;; Report Error #1
 ERROR1:	pop hl
 	call ERROR
 	db _1
@@ -285,14 +294,15 @@ NOERROR1:
 	add a,0x0E ; (WKBOARD & 0x00FF) - 0x2E
 	ld l,a
 	ld h,WKBOARD>>8
-	ld c,(hl)
+	ld c,(hl)		; Retrieve contents of cell
 
 	;; Blank square
 	ld b,0x80
 LOOP:	ld (hl),b
-	ex (sp),hl		; Put WKBOARD posn on stack and retrieve
-	inc hl 			; string location
-	ld (POINTER),hl
+	ex (sp),hl		; Put WKBOARD posn on stack, retrieve
+	inc hl 			; string location and advance to
+				; direction
+	ld (POINTER),hl		; Save string pointer
 	ld a,(hl)		; Retrieve move command (A, B, C, or D)
 
 	;; Find corresponding move in TABLE
@@ -303,26 +313,33 @@ LOOP:	ld (hl),b
 	;; Retrieve direction and check if valid
 	ld d,(hl)
 	pop hl
-	ld a,b
-	and d
-	cpl
-	and c
-	cp 0x27
-	jr nz, ERROR1
 
-	;; Find next square
+	;; Check if player is moving one of their pieces in a legal
+	;; direction
+	ld a,b			; A = %10000000
+	and d			; A = %X0000000 (1 for up board, 0 for
+				; down)
+	cpl			; A = %X1111111 (0 for up board, 1 for
+				; down)
+	and c			; Check if moving forward or if king
+				; (which can move back)
+	;; If a player piece and a legal move, A will be 0x27
+	cp 0x27			
+	jr nz, ERROR1		; Flag error, if not
+
+	;; Find square into which player wishes to move
 	ld a,l
 	add a,d
 	ld l,a
 
 	;; Retrieve contents and check if blank
 	ld a,(hl)
-	cp b
+	cp b			; B = 0x80
 
-	;; Skip forward if not
+	;; Skip forward if not (may be able to take piece, if opponent)
 	jr nz,NEXT
 
-	;; Check if single move, otherwise an error
+	;; Check if single move, otherwise flag Error #2
 	ld a,e
 	inc a
 	jr z,CONTINUE
@@ -331,7 +348,7 @@ LOOP:	ld (hl),b
 
 	;; Counter in square to which we plan to move, so check is
 	;; opponent
-NEXT:	or b
+NEXT:	or b			; Set bit 7
 	cp 0xBC
 	jr z, NOERROR3
 ERROR3:	call ERROR
@@ -349,7 +366,7 @@ NOERROR3:
 	;; Check next square in blank. Otherwise can't jump
 CONTENT:
 	ld a,(hl)
-	cp b
+	cp b			; B = 0x80
 	jr nz, ERROR3
 
 ;; 4D68	4D7A	CONTINUE	Check if player's piece is promoted
@@ -357,6 +374,8 @@ CONTINUE:
 	ld a,l
 	cp 0x40
 	jr nc, NOKING
+
+	;; Move ends when piece is promoted, so check last step of move
 	ld a,e
 	inc a
 	cp 0x02
@@ -364,7 +383,7 @@ CONTINUE:
 	call ERROR
 	db _4
 NOERROR4:
-	ld c,0x27
+	ld c,_BK		; Promote piece to be king
 NOKING:	ld (hl),c		; Write counter to location
 	push hl			; Put WKBOARD position back on stack
 	ld hl,(POINTER)		; Retrieve string location
@@ -377,22 +396,29 @@ NOKING:	ld (hl),c		; Write counter to location
 	jr nc, LOOP		; Repeat if not
 
 	pop hl
-	ld c,0xBC
-	call GAMEOVER
-	
-;; 4D8A	4DA8	BDSCAN		Check for possible computer moves
 
+	;; Check if game is over (that is, if human has taken all
+	;; computer pieces)
+	ld c,0xBC
+	call GAMEOVER		; Does not return, if game is finished
+
+	;; Next we work out computer's move
+;; 4D8A	4DA8	BDSCAN		Check for possible computer moves
 BOARDSCAN:			;4D8A
 	ld (LBASE),SP		; Save base of stack
-	ld bc,0x0000
-	push bc
+	ld bc,0x0000		; Number of valid modes in list and
+	push bc			; score of moves
+
 	ld hl,WKBOARD
+
+	;; Step through board squares, looking for computer pieces
 NXTCHK:	ld a,(hl)
 	or 0x80			; Do not worry about king
 	cp _W+0x80		; Is it computer piece
 
 	ld (SQCHK),hl		; Save current square
-	jp z, EVALUATE
+	jp z, EVALUATE		; Work out possible moves, if is,
+				; returning here once done
 
 KPCHKNG:
 	ld hl,(SQCHK)		; Restore current square
@@ -408,50 +434,60 @@ CHOOSE:	ld a,(FRAMES)		;4DA9
 REPEAT:	sub b
 	jr nc,REPEAT
 	add a,b
-	pop bc
+
+	;;  A is index into list of moves
+	pop bc			; Find number of steps per move
 	ld b,c
 	jr z, FIRSTOFF
+
+	;; Step through next move in list
 NSQOFF:	inc sp
+
+	;; Step through steps in current move
 NEXTOFF:
 	inc sp
 	djnz NEXTOFF
 	ld b,c
-	dec a
+
+	dec a			; Check if more moves to step through
 	jr nz, NSQOFF
 
 FIRSTOFF:
-	pop hl
+	pop hl			; Retrieve low-byte of address of cell
+				; containing piece to move
 	ld h,WKBOARD>>8
-	ld b,c
+	ld b,c			; Number of steps in move
 NEXTSTEP:
-	dec sp
+	dec sp			; Read direction into E
 	pop de
-	ld c,(hl)
-	ld (hl),_SPACE+0x80
-	ld a,l
+	ld c,(hl)		; Retrieve piece to move
+	ld (hl),_SPACE+0x80	; Blank square
+	ld a,l			; Move to new square
 	add a,e
 	ld l,a
-	ld a,(hl)
+	ld a,(hl)		; Check if blank
 	cp 0x80
-	jr z,SQUARE
-	ld (hl),0x80
-	ld a,l
+	jr z,KCHK
+	ld (hl),0x80		; Otherwise blank square and move again
+	ld a,l			; (effective jump and take piece)
 	add a,e
 	ld l,a
-SQUARE:	ld (hl),c
-	djnz NEXTSTEP
 
 	;; Check if counter has reached final row and thus is promoted
-	;; to a kind.
-	ld a,l
+	;; to a kind. *** Should check that this is final step of move ***
+KCHK:	ld a,l
 	cp 0x61
-	jr c,CHK_GO
-	ld (hl),_WK
+	jr c,SQUARE
+	ld c,_WK
+
+SQUARE:	ld (hl),c		; Complete step of move by depositing
+				; piece back into cell
+	djnz NEXTSTEP
 
 	;; Check for game end
-CHK_GO:	ld sp,(LBASE)
+	ld sp,(LBASE)
 	ld c,0xA7
-	call GAMEOVER
+	call GAMEOVER		; Does not return if game is over
 	
 ;; 4DDE	4DF0	BDPRINT		Duplicate working board to screen (and
 ;; 				exit to BASIC)
