@@ -428,6 +428,11 @@ KPCHKNG:
 	jr nz, NXTCHK
 	
 
+CHKSMATE:
+	ld a,b
+	and a
+	jp z,INVERT
+	
 	;; Simple random number generator, picks an integer 0, .... B-1
 	;; 
 CHOOSE:	ld a,(FRAMES)		;4DA9
